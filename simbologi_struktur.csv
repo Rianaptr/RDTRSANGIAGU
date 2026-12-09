@@ -1,38 +1,38 @@
-﻿Kelompok,NAMOBJ,Geometri,Jumlah,Warna HEX sementara,Lebar px,Pola dash px,Kode simbol titik,Radius simbol pusat px
-Sistem Pusat Pelayanan,Pusat Pelayanan Kota/Kawasan Perkotaan,point,1,#b52b36,0,,PPK,18
-Sistem Pusat Pelayanan,Sub Pusat Pelayanan Kota/Kawasan Perkotaan,point,2,#b52b36,0,,SPPK,15
-Sistem Pusat Pelayanan,Pusat Lingkungan Kelurahan/Desa,point,6,#b52b36,0,,PPL,11
-Jaringan Transportasi,Jalan Kolektor Primer,line,2,#c0272e,4,,,
-Jaringan Transportasi,Jalan Lokal Primer,line,6,#e07824,3.2,,,
-Jaringan Transportasi,Jalan Khusus,line,5,#6e6460,2.5,5 4,,
-Jaringan Transportasi,Jalan Lingkungan Primer,line,215,#997037,2,,,
-Jaringan Transportasi,Halte,point,6,#a92c2c,0,,H,
-Jaringan Transportasi,Pelabuhan Penyeberangan Kelas II,point,1,#24569a,0,,PP,
-Jaringan Transportasi,Terminal Penumpang Tipe C,point,1,#a92c2c,0,,TC,
-Jaringan Energi,Saluran Udara Tegangan Tinggi (SUTT),line,1,#b22587,3.8,12 4,,
-Jaringan Energi,Saluran Udara Tegangan Menengah (SUTM),line,9,#9a368b,3,7 4,,
-Jaringan Energi,Saluran Udara Tegangan Rendah (SUTR),line,50,#b575a9,2,3 4,,
-Jaringan Energi,Gardu Distribusi,point,18,#a13c88,0,,GD,
-Jaringan Energi,Pembangkit Listrik Tenaga Uap (PLTU),point,1,#a13c88,0,,PL,
-Jaringan Telekomunikasi,Jaringan Serat Optik,line,9,#7856af,2.7,7 3,,
-Jaringan Telekomunikasi,Menara Base Transceiver Station (BTS),point,8,#7856af,0,,BT,
-Jaringan Air Minum,Jaringan Transmisi Air Baku,line,3,#075aab,3.5,,,
-Jaringan Air Minum,Jaringan Distribusi Pembagi,line,44,#258fc3,2,,,
-Jaringan Air Minum,Bangunan Pengambil Air Baku,point,3,#1677b9,0,,AB,
-Jaringan Air Minum,Instalasi Produksi,point,3,#1677b9,0,,IP,
-Jaringan Air Minum,Sumur Pompa,point,5,#1677b9,0,,SP,
-Pengelolaan Air Limbah,Pipa Induk,line,1,#804621,3.5,,,
-Pengelolaan Air Limbah,Pipa Retikulasi,line,7,#a86c38,2.3,4 3,,
-Pengelolaan Air Limbah,IPAL Skala Kawasan Tertentu/Permukiman,point,1,#89542b,0,,IP,
-Pengelolaan Air Limbah,Infrastruktur Sistem Pengelolaan Air Limbah Non Domestik,point,1,#89542b,0,,ND,
-Pengelolaan Air Limbah,Sub-sistem Pengolahan Setempat,point,6,#89542b,0,,SS,
-Jaringan Persampahan,"Tempat Pengelolaan Sampah Reuse, Reduce, Recycle (TPS3R)",point,2,#388047,0,,3R,
-Jaringan Drainase,Jaringan Drainase Primer,line,5,#086c66,3.8,,,
-Jaringan Drainase,Jaringan Drainase Sekunder,line,10,#168478,3,,,
-Jaringan Drainase,Jaringan Drainase Tersier,line,216,#54a89b,1.7,,,
-Jaringan Prasarana Lainnya,Pengaman Pantai,line,4,#1d7699,3.4,8 3 2 3,,
-Jaringan Prasarana Lainnya,Jalur Evakuasi Bencana,line,11,#298749,3.1,9 5,,
-Jaringan Prasarana Lainnya,Jaringan Pejalan Kaki,line,5,#62676f,2.4,2 4,,
-Jaringan Prasarana Lainnya,Tempat Evakuasi Akhir,point,1,#286938,0,,EA,
-Jaringan Prasarana Lainnya,Tempat Evakuasi Sementara,point,2,#40834b,0,,ES,
-Jaringan Prasarana Lainnya,Titik Kumpul,point,6,#40834b,0,,TK,
+﻿ID,Nama objek,Geometri,Kategori style,Halaman MDB,Baris MDB,Lab asli,Palet sRGB,Warna utama web,Kode glyph,Font sumber,Catatan
+pusat-1,Pusat Pelayanan Kota/Kawasan Perkotaan,point,Sistem Pusat Permukiman,217,1,"64.775,53.689,70.265 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 64.775,53.689,70.265 | 0.000,0.000,0.000",#ff6f13;#818181;#ffffff;#ff6f13;#000000,#ff6f13,"33,40",ESRI Default Marker;ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+pusat-2,Sub Pusat Pelayanan Kota/Kawasan Perkotaan,point,Sistem Pusat Permukiman,225,0,"83.983,6.344,79.721 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 83.983,6.344,79.721 | 0.000,0.000,0.000",#f9cb21;#818181;#ffffff;#f9cb21;#000000,#f9cb21,"33,40",ESRI Default Marker;ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+pusat-3,Pusat Lingkungan Kelurahan/Desa,point,Sistem Pusat Permukiman,216,1,"96.684,-20.419,87.368 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 96.684,-20.419,87.368 | 0.000,0.000,0.000 | 0.000,0.000,0.000",#f2ff2a;#818181;#ffffff;#f2ff2a;#000000;#000000,#f2ff2a,"33,40,76",ESRI Default Marker;ESRI Default Marker;Arial,Rekonstruksi SVG; glyph Esri belum diverifikasi
+transportasi-7,Jalan Kolektor Primer,line,Jaringan Transportasi ,161,5,"74.381,28.879,74.527",#fda11a,#fda11a,,,Warna/ketebalan dibaca dari style; pola garis adaptasi web
+transportasi-6,Jalan Lokal Primer,line,Jaringan Transportasi ,161,9,"60.452,50.271,-59.593",#bd6ffd,#bd6ffd,,,Warna/ketebalan dibaca dari style; pola garis adaptasi web
+transportasi-5,Jalan Khusus,line,Jaringan Transportasi,161,4,"40.989,0.000,0.000",#616161,#616161,,,Warna/ketebalan dibaca dari style; pola garis adaptasi web
+transportasi-4,Jalan Lingkungan Primer,line,Jaringan Transportasi ,161,7,"61.428,0.000,0.000",#949494,#949494,,,Warna/ketebalan dibaca dari style; pola garis adaptasi web
+transportasi-3,Halte,point,Jaringan Transportasi,196,0,"49.066,18.780,-67.432 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 54.826,75.076,66.488 | 100.000,0.000,0.000",#4a6ee9;#818181;#ffffff;#fa280b;#ffffff,#4a6ee9,"192,104",ESRI Default Marker;ESRI Transportation & Civic,Rekonstruksi SVG; glyph Esri belum diverifikasi
+transportasi-2,Pelabuhan Penyeberangan Kelas II,point,Jaringan Transportasi,208,0,"54.044,0.000,0.000 | 100.000,0.000,0.000 | 56.547,76.899,68.103 | 56.547,76.899,68.103 | 56.547,76.899,68.103",#818181;#ffffff;#ff2a0c;#ff2a0c;#ff2a0c,#818181,"48,73,73",ESRI Environmental & Icons;Arial;Arial,Rekonstruksi SVG; glyph Esri belum diverifikasi
+transportasi-1,Terminal Penumpang Tipe C,point,Jaringan Transportasi,231,3,"56.547,76.899,68.103 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 61.558,40.568,-57.115 | 61.558,40.568,-57.115",#ff2a0c;#818181;#ffffff;#b17bfb;#b17bfb,#ff2a0c,"104,67",ESRI Transportation & Civic;Arial,Rekonstruksi SVG; glyph Esri belum diverifikasi
+energi-4,Saluran Udara Tegangan Tinggi (SUTT),line,Jaringan Energi,185,1,"76.265,24.287,75.490 | 61.558,40.568,-57.115 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 61.558,40.568,-57.115",#fca91b;#b17bfb;#818181;#ffffff;#b17bfb,#fca91b,68,ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+energi-3,Saluran Udara Tegangan Menengah (SUTM),line,Jaringan Energi,184,2,"87.979,-1.747,77.308 | 48.550,20.040,-68.254 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 48.550,20.040,-68.254 | 95.856,-0.000,0.000 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 95.856,-0.000,0.000 | 87.979,-1.747,77.308",#f7db37;#4b6ce9;#818181;#ffffff;#4b6ce9;#f3f3f3;#818181;#ffffff;#f3f3f3;#f7db37,#f7db37,"68,33,40",ESRI Default Marker;ESRI Default Marker;ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+energi-5,Saluran Udara Tegangan Rendah (SUTR),line,Jaringan Energi,185,0,"87.979,-1.747,77.308 | 56.547,76.899,68.103 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 56.547,76.899,68.103 | 95.856,-0.000,0.000 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 95.856,-0.000,0.000 | 87.979,-1.747,77.308",#f7db37;#ff2a0c;#818181;#ffffff;#ff2a0c;#f3f3f3;#818181;#ffffff;#f3f3f3;#f7db37,#f7db37,"68,33,40",ESRI Default Marker;ESRI Default Marker;ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+energi-1,Gardu Distribusi,point,Jaringan Energi,195,0,"100.000,0.000,0.000 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 80.097,15.207,77.539 | 100.000,0.000,0.000 | 0.000,0.000,0.000",#ffffff;#818181;#ffffff;#faba1e;#ffffff;#000000,#ffffff,"190,56,55",ESRI Default Marker;ESRI Business;ESRI Business,Rekonstruksi SVG; glyph Esri belum diverifikasi
+energi-2,Pembangkit Listrik Tenaga Uap (PLTU),point,Jaringan Energi,213,4,"72.191,-22.768,-40.098 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 72.191,-22.768,-40.098",#34bffa;#818181;#ffffff;#34bffa,#34bffa,100,ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+telekomunikasi-2,Jaringan Serat Optik,line,Jaringan Telekomunikasi,169,3,"65.121,-59.538,59.783 | 65.121,-59.538,59.783 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 65.121,-59.538,59.783",#1cb719;#1cb719;#818181;#ffffff;#1cb719,#1cb719,35,ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+telekomunikasi-1,Menara Base Transceiver Station (BTS),point,Jaringan Telekomunikasi,206,0,"59.816,50.761,66.007 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 65.121,-59.538,59.783 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000",#ec6510;#818181;#ffffff;#1cb719;#ffffff;#ffffff;#ffffff,#ec6510,"192,65,34,34",ESRI Default Marker;ESRI US Forestry 1;ESRI US Forestry 1;ESRI US Forestry 1,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airminum-5,Jaringan Transmisi Air Baku,line,Jaringan Prasarana Lainnya,172,2,"40.765,8.718,-51.283 | 40.765,8.718,-51.283 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 40.765,8.718,-51.283",#355eb5;#355eb5;#818181;#ffffff;#355eb5,#355eb5,54,ESRI Dimensioning,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airminum-4,Jaringan Distribusi Pembagi,line,Jaringan Prasarana Lainnya,164,1,"49.066,18.780,-67.432 | 49.066,18.780,-67.432 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 40.765,8.718,-51.283",#4a6ee9;#4a6ee9;#818181;#ffffff;#ffffff;#355eb5,#4a6ee9,"54,46",ESRI Dimensioning;ESRI Dimensioning,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airminum-2,Bangunan Pengambil Air Baku,point,Jaringan Prasarana Lainnya,192,2,"68.730,-23.246,-36.865 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 48.550,20.040,-68.254 | 100.000,0.000,0.000",#2db6ea;#818181;#ffffff;#4b6ce9;#ffffff,#2db6ea,"178,162",ESRI Hazardous Materials;ESRI Enviro Hazard Analysis,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airminum-3,Instalasi Produksi,point,Jaringan Prasarana Lainnya,200,2,"96.783,-13.709,-5.036 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 91.489,-7.814,-12.677 | 42.128,49.075,-89.636",#d4feff;#818181;#ffffff;#ccecfe;#5946fd,#d4feff,"85,86",ESRI Enviro Hazard Incident;ESRI Enviro Hazard Incident,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airminum-1,Sumur Pompa,point,Jaringan Prasarana Lainnya,228,0,"68.730,-23.246,-36.865 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 68.730,-23.246,-36.865 | 100.000,0.000,0.000",#2db6ea;#818181;#ffffff;#2db6ea;#ffffff,#2db6ea,"85,163",ESRI Enviro Hazard Sites;ESRI Enviro Hazard Analysis,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airlimbah-5,Pipa Induk,line,Jaringan Prasarana Lainnya,180,3,"43.993,20.104,49.578 | 100.000,0.000,0.000 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 43.993,20.104,49.578 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 43.993,20.104,49.578",#935a0a;#ffffff;#818181;#ffffff;#ffffff;#935a0a;#818181;#ffffff;#935a0a,#935a0a,"54,50",ESRI Dimensioning;ESRI Dimensioning,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airlimbah-4,Pipa Retikulasi,line,Jaringan Prasarana Lainnya,182,0,"63.101,16.132,64.206 | 100.000,0.000,0.000 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 63.101,16.132,64.206 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 63.101,16.132,64.206",#c78d14;#ffffff;#818181;#ffffff;#ffffff;#c78d14;#818181;#ffffff;#c78d14,#c78d14,"54,50",ESRI Dimensioning;ESRI Dimensioning,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airlimbah-2,IPAL Skala Kawasan Tertentu/Permukiman,point,Jaringan Prasarana Lainnya,202,0,"83.748,-1.322,62.653 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 65.271,11.066,65.391 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000",#e8d053;#818181;#ffffff;#ffffff;#c69616;#ffffff;#ffffff;#ffffff;#ffffff,#e8d053,"178,178,73,80,65,76",ESRI Hazardous Materials;ESRI Hazardous Materials;Arial Narrow;Arial Narrow;Arial Narrow;Arial Narrow,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airlimbah-3,Infrastruktur Sistem Pengelolaan Air Limbah Non Domestik,point,Jaringan Prasarana Lainnya,200,0,"83.748,-1.322,62.653 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 63.202,0.000,0.000 | 63.202,0.000,0.000 | 63.202,0.000,0.000 | 63.202,0.000,0.000 | 63.202,0.000,0.000",#e8d053;#818181;#ffffff;#ffffff;#999999;#999999;#999999;#999999;#999999,#e8d053,"178,179,73,80,65,76",ESRI Hazardous Materials;ESRI Hazardous Materials;Arial Narrow;Arial Narrow;Arial Narrow;Arial Narrow,Rekonstruksi SVG; glyph Esri belum diverifikasi
+airlimbah-1,Sub-sistem Pengolahan Setempat,point,Jaringan Prasarana Lainnya,225,2,"54.044,0.000,0.000 | 100.000,0.000,0.000 | 43.993,20.104,49.578 | 100.000,0.000,0.000",#818181;#ffffff;#935a0a;#ffffff,#818181,"196,38",ESRI Default Marker;ESRI Commodities,Rekonstruksi SVG; glyph Esri belum diverifikasi
+persampahan-1,"Tempat Pengelolaan Sampah Reuse, Reduce, Recycle (TPS3R)",point,Jaringan Prasarana Lainnya,229,2,"83.748,-1.322,62.653 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 58.589,13.689,60.382 | 65.121,-59.538,59.783",#e8d053;#818181;#ffffff;#ffffff;#b58312;#1cb719,#e8d053,"178,179,38",ESRI Hazardous Materials;ESRI Hazardous Materials;ESRI Commodities,Rekonstruksi SVG; glyph Esri belum diverifikasi
+drainase-3,Jaringan Drainase Primer,line,Jaringan Prasarana Lainnya,165,1,"40.765,8.718,-51.283 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 40.765,8.718,-51.283",#355eb5;#818181;#ffffff;#355eb5,#355eb5,75,ESRI Dimensioning,Rekonstruksi SVG; glyph Esri belum diverifikasi
+drainase-2,Jaringan Drainase Sekunder,line,Jaringan Prasarana Lainnya,165,2,"56.547,76.899,68.103 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 56.547,76.899,68.103",#ff2a0c;#818181;#ffffff;#ff2a0c,#ff2a0c,75,ESRI Dimensioning,Rekonstruksi SVG; glyph Esri belum diverifikasi
+drainase-1,Jaringan Drainase Tersier,line,Jaringan Prasarana Lainnya,165,3,"50.200,78.980,-64.673 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 50.200,78.980,-64.673",#c81be9;#818181;#ffffff;#c81be9,#c81be9,75,ESRI Dimensioning,Rekonstruksi SVG; glyph Esri belum diverifikasi
+prasarana-6,Pengaman Pantai,line,Jaringan Prasarana Lainnya,180,2,"48.550,20.040,-68.254 | 48.550,20.040,-68.254 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 48.550,20.040,-68.254",#4b6ce9;#4b6ce9;#818181;#ffffff;#4b6ce9,#4b6ce9,107,ESRI Default Marker,Rekonstruksi SVG; glyph Esri belum diverifikasi
+prasarana-4,Jalur Evakuasi Bencana,line,Jaringan Prasarana Lainnya,162,0,,#ff00ff,#ff00ff,,,Warna/ketebalan dibaca dari style; pola garis adaptasi web
+prasarana-5,Jaringan Pejalan Kaki,line,Jaringan Prasarana Lainnya,165,4,"0.000,0.000,0.000",#000000,#000000,,,Warna/ketebalan dibaca dari style; pola garis adaptasi web
+prasarana-3,Tempat Evakuasi Akhir,point,Jaringan Prasarana Lainnya,228,1,"61.394,86.976,-30.978 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 61.394,86.976,-30.978",#ff2ace;#818181;#ffffff;#ff2ace,#ff2ace,57,ESRI US Forestry 1,Rekonstruksi SVG; glyph Esri belum diverifikasi
+prasarana-1,Tempat Evakuasi Sementara,point,Jaringan Prasarana Lainnya,228,3,"61.394,86.976,-30.978 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 100.000,0.000,0.000 | 61.394,86.976,-30.978",#ff2ace;#818181;#ffffff;#ffffff;#ff2ace,#ff2ace,"185,56",ESRI Hazardous Materials;ESRI US Forestry 1,Rekonstruksi SVG; glyph Esri belum diverifikasi
+prasarana-2,Titik Kumpul,point,Jaringan Prasarana Lainnya,233,1,"61.394,86.976,-30.978 | 54.044,0.000,0.000 | 100.000,0.000,0.000 | 61.394,86.976,-30.978",#ff2ace;#818181;#ffffff;#ff2ace,#ff2ace,100,ESRI Cartography,Rekonstruksi SVG; glyph Esri belum diverifikasi

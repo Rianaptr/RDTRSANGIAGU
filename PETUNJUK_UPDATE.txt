@@ -1,7 +1,4 @@
-WEBGIS RDTR WP SANGIA-GU v1.4 — Struktur ruang
+WEBGIS SANGIA-GU v1.4.1
+Ekstrak paket, upload isi folder ke root repository GitHub versi 1.4. Pertahankan folder assets dan data yang ada. Commit changes; tidak perlu unpublish.
 
-Ekstrak ZIP. Unggah ISI folder ke root repository GitHub (jangan unggah ZIP). Pertahankan folder data/struktur/. Commit ke main, cek Actions, buka kembali situs. Tidak perlu Unpublish.
-
-Data: 15 shapefile, 677 fitur, 9 kelompok, 37 jenis; termasuk 9 pusat pelayanan. Semua layer struktur awal nonaktif dan dimuat saat dipilih.
-
-Update ini ditujukan untuk v1.3. Untuk versi lebih lama gunakan paket lengkap. Warna dan ikon struktur bersifat sementara, belum verifikasi terhadap .style. Data pola ruang tidak diubah. ITBX, Google Forms belum tersedia. Leaflet CDN membutuhkan internet.
+Perubahan: logo di header kiri dengan latar putih; kelompok Pusat Pelayanan; warna struktur ruang dibaca dari Simbolisasi.style (Lab dikonversi ke sRGB). Bentuk glyph Esri/pola multilayer merupakan rekonstruksi untuk browser, bukan ekspor persis ArcMap. CSV mencatat referensi setiap simbol. Logo berasal dari input 137 x 70 px, diperbesar dengan resampling, bukan logo HD asli. Geometri/atribut data tidak berubah. Uji sintaks JS dan layout legenda/logo melalui Chromium dengan inisialisasi peta tiruan; Leaflet CDN tidak bisa diakses di lingkungan uji.
