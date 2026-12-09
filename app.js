@@ -1,5 +1,5 @@
 'use strict';
-// RDTR Sangia–Gu v1.4. All map operations use Leaflet 1.9.4.
+// RDTR Sangia–Gu v1.4.2. All map operations use Leaflet 1.9.4.
 (() => {
 const $=id=>document.getElementById(id);
 const D=window.RDTR_DATA, S=window.SIMBOLOGI;

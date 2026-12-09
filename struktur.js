@@ -1,5 +1,5 @@
 'use strict';
-// v1.4 — Leaflet structure overlays. Data loaded on first activation per group.
+// v1.4.2 — Leaflet structure overlays. Data loaded on first activation per group.
 window.initRDTRStructure=function(map,L,clearSelection){
  const root=document.getElementById('structureGroups'),config=window.RDTR_STRUCTURE_CONFIG;
  if(!root||!Array.isArray(config))return;
@@ -11,29 +11,70 @@ window.initRDTRStructure=function(map,L,clearSelection){
  const renderer=L.svg({pane:'rdtrStructureLines',padding:.25});
  const states=[];
  function pointArtwork(c){
-   const col=esc(c.color),a=esc(c.accent||c.color),b='#222',w='#fff';
-   const circle=`<circle cx="20" cy="20" r="14" fill="${col}" stroke="${b}" stroke-width="1.6"/>`;
-   const square=`<rect x="5" y="5" width="30" height="30" rx="2" fill="${col}" stroke="${b}" stroke-width="1.4"/>`;
-   const path=(d,fill=a,stroke=b,sw=1.3)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
-   const text=(v,x=20,y=24,fill=b,size=11)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}" font-size="${size}" font-family="Arial,sans-serif" font-weight="700">${esc(v)}</text>`;
-   const bus=path('M10 11Q10 8 14 8H26Q30 8 30 11V27H10Z',a)+path('M13 12H27V19H13Z',w,'none')+`<circle cx="14" cy="28" r="3" fill="${b}"/><circle cx="26" cy="28" r="3" fill="${b}"/>`;
+   const col=esc(c.color),a=esc(c.accent||c.color),b='#222',g='#7f7f7f',w='#fff';
+   const circle=(fill=col,stroke=b,sw=1.6,r=13)=>`<circle cx="20" cy="20" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+   const square=(fill=col,stroke=g,sw=1.2,rx=1.5)=>`<rect x="6" y="6" width="28" height="28" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+   const path=(d,fill='none',stroke=b,sw=1.4)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+   const text=(v,x=20,y=24,fill=b,size=11,weight=700)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}" font-size="${size}" font-family="Arial,sans-serif" font-weight="${weight}">${esc(v)}</text>`;
+   const line=(x1,y1,x2,y2,stroke=b,sw=1.5)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`;
+   if(c.shape==='circle'){
+     if(c.label==='SPPK') return circle('#f7c400','#555',1.4,12);
+     return circle('#ff6a00','#555',1.4,12.8);
+   }
+   if(c.shape==='circleL'){
+     return circle('#f1f63a','#555',1.4,9.5)+text('L',20,24,'#111',9,700);
+   }
    switch(c.shape){
-    case 'circle':return circle;
-    case 'circleL':return circle+text('L',20,25,b,14);
-    case 'diamond':return path('M20 3L37 20 20 37 3 20Z',col,b,1.6);
-    case 'bus':return square+bus;
-    case 'busC':return bus+text('C',20,39,a,10);
-    case 'ferry':return path('M4 23L36 23 30 31H11Z',a,b)+path('M11 14H29V23H11ZM17 8H23V14H17Z',w,b)+path('M5 34Q10 31 15 34T25 34T35 34','none',a,2)+text('II',20,21,b,9);
-    case 'power':return square+path('M23 5L12 22H20L17 35 30 16H22Z',a,b,1);
-    case 'tower':return square+path('M20 8L12 32M20 8L28 32M15 24H25M17 18H23M12 32H28','none',a,2.5)+path('M13 14Q7 20 13 26M27 14Q33 20 27 26','none',w,1.8);
-    case 'intake':return square+path('M20 9Q9 23 20 29Q31 23 20 9Z',a,b)+path('M8 32Q14 29 20 32T32 32','none',w,2);
-    case 'plant':return square+path('M8 18L17 12 26 18V31H8ZM26 22H33V31H26Z',a,b)+path('M12 22H15V27H12ZM20 22H23V27H20Z',w,'none');
-    case 'pump':return square+path('M9 26H31M13 26V16Q13 12 17 12H24V19H20V26M24 12H31M28 12V9','none',w,3)+path('M31 20Q26 25 31 29Q36 25 31 20Z',a,b,1);
-    case 'ipal':return square+path('M7 12H33V29H7Z',a,b,1)+text('IPAL',20,23,w,9);
-    case 'wastewater':return square+path('M8 12H32V27Q20 34 8 27Z',a,b)+path('M10 22Q15 18 20 22T30 22','none',w,2);
-    case 'recycle':return square+path('M13 14L20 7 27 15 23 15 27 22 32 16 30 29 17 29 20 25 12 25 9 31 5 20 14 13 14 18 20 18','none',a,3);
-    case 'evac':case 'evacBox':return (c.shape==='evacBox'?square:'')+path('M9 20L20 9 31 20H26V31H14V20Z',a,b)+path('M20 15V26M15 21L20 26 25 21','none',w,2);
-    default:return square+text(c.label||'•');
+    case 'busC':
+      return text('C',9,10,'#8f71d8',10,700)+line(6,16,34,16,'#8f71d8',1.2)+square('#ffffff','#999',1.1,1)
+        +path('M10 17H30V24H10Z','#ffffff','#6f6f6f',1.1)+line(10,21,30,21,'#6f6f6f',1)
+        +line(13,24,13,29,'#6f6f6f',1)+line(27,24,27,29,'#6f6f6f',1)+line(8,29,32,29,'#6f6f6f',1);
+    case 'bus':
+      return square('#ffffff','#999',1.1,1)
+        +path('M10 12H30Q31 12 31 13V27Q31 28 30 28H10Q9 28 9 27V13Q9 12 10 12Z','#e53935','#b71c1c',1)
+        +path('M12 14H28V20H12Z','#ffffff','#ffffff',0.8)
+        +line(12,22,28,22,'#ffffff',1)+line(12,24,28,24,'#ffffff',1)
+        +`<circle cx="14" cy="28" r="2.2" fill="#333"/><circle cx="26" cy="28" r="2.2" fill="#333"/>`;
+    case 'ferry':
+      return path('M20 8V28','#cf4e4e', '#cf4e4e',1.7)+path('M14 14H26','#cf4e4e','#cf4e4e',1.7)
+        +path('M10 18Q20 31 30 18','#cf4e4e','#cf4e4e',1.7)+path('M12 24Q16 29 20 32Q24 29 28 24','#cf4e4e','#cf4e4e',1.7)
+        +path('M7 34Q12 31 17 34T27 34T33 34','none','#cf4e4e',1.4);
+    case 'power':
+      return path('M20 8L32 14V31H8V14Z','#f7b218','#9b6f00',1.2)+path('M14 31V18H26V31','#fff','#9b6f00',1.1)
+        +path('M18 18V12H22V18','none','#9b6f00',1.2);
+    case 'diamond':
+      if(c.label==='TK'){
+        return line(20,8,20,21,'#ff2ace',2)+`<circle cx="20" cy="8" r="2.4" fill="#ff2ace"/>`+`<circle cx="20" cy="24" r="3" fill="#ff2ace"/>`;
+      }
+      return path('M20 7L24 18H20L24 18 17 33H20L16 22H20Z','#28b8ff','#28b8ff',1.4);
+    case 'tower':
+      return path('M13 32L20 10 27 32','#7fbf40','#4d8e1e',1.4)+line(16,25,24,25,'#7fbf40',1.4)+line(17,20,23,20,'#7fbf40',1.4)
+        +line(14,28,26,28,'#7fbf40',1.4)+line(20,10,20,32,'#4d8e1e',1.2);
+    case 'intake':
+      return square('#2d6fdb','#2d6fdb',1.2,1)+path('M20 11Q14 18 14 23A6 6 0 0 0 26 23Q26 18 20 11Z','#ffffff','#ffffff',0.8);
+    case 'plant':
+      return square('#72a6f8','#2d6fdb',1.2,1)+path('M20 11Q14 18 14 23A6 6 0 0 0 26 23Q26 18 20 11Z','#0a58c9','#0a58c9',0.8)
+        +path('M18 22C19 18 21 18 22 22','#ffffff','#ffffff',0.8);
+    case 'pump':
+      return circle('#24b7e7','#24b7e7',1.2,12)+path('M20 10Q13 19 13 24A7 7 0 0 0 27 24Q27 19 20 10Z','#ffffff','#ffffff',0.8)
+        +path('M18 23C19 19 21 19 22 23','#24b7e7','#24b7e7',0.8);
+    case 'ipal':
+      if(c.label==='ND') return square('#ffffff','#b9b0a0',1.1,1)+text('PAL',20,23,'#a89d89',8,700);
+      return square('#f2d85a','#b98a16',1.1,1)+text('PAL',20,23,'#9a6d00',8,700);
+    case 'wastewater':
+      return circle('#b67a12','#8c5a06',1.1,10)+path('M20 11A9 9 0 0 1 29 20H24A4 4 0 0 0 20 16Z','#ffffff','#ffffff',0.8)
+        +path('M29 20A9 9 0 0 1 20 29V24A4 4 0 0 0 24 20Z','#ffffff','#ffffff',0.8)
+        +path('M20 29A9 9 0 0 1 11 20H16A4 4 0 0 0 20 24Z','#ffffff','#ffffff',0.8)
+        +path('M11 20A9 9 0 0 1 20 11V16A4 4 0 0 0 16 20Z','#ffffff','#ffffff',0.8);
+    case 'recycle':
+      return square('#ffffff','#b7a35c',1.1,1)
+        +path('M14 17L18 11 21 16H18L20 19 24 17 23 24 16 24 18 21 15 19 12 23 10 17 14 14Z','none','#43b02a',2.1);
+    case 'evac':
+      return square('#ff2ace','#ff2ace',1.1,1)+path('M20 11L29 28H11Z','#ffffff','#ffffff',0.9)+path('M20 16V22M20 25V25.5','none','#ff2ace',1.8);
+    case 'evacBox':
+      return square('#ffffff','#ff2ace',1.1,1)+path('M20 11L29 28H11Z','#ffffff','#ff2ace',1.5)+path('M20 16V22M20 25V25.5','none','#ff2ace',1.8);
+    default:
+      return square('#ffffff','#999',1.1,1)+text(c.label||'•',20,24,'#333',10,700);
    }
  }
  function motifArtwork(c){

@@ -1,4 +1,2 @@
-WEBGIS SANGIA-GU v1.4.1
-Ekstrak paket, upload isi folder ke root repository GitHub versi 1.4. Pertahankan folder assets dan data yang ada. Commit changes; tidak perlu unpublish.
-
-Perubahan: logo di header kiri dengan latar putih; kelompok Pusat Pelayanan; warna struktur ruang dibaca dari Simbolisasi.style (Lab dikonversi ke sRGB). Bentuk glyph Esri/pola multilayer merupakan rekonstruksi untuk browser, bukan ekspor persis ArcMap. CSV mencatat referensi setiap simbol. Logo berasal dari input 137 x 70 px, diperbesar dengan resampling, bukan logo HD asli. Geometri/atribut data tidak berubah. Uji sintaks JS dan layout legenda/logo melalui Chromium dengan inisialisasi peta tiruan; Leaflet CDN tidak bisa diakses di lingkungan uji.
+WEBGIS SANGIA-GU v1.4.2
+Ekstrak paket, upload isi folder ke root repository GitHub. Pembaruan ini mengubah simbol point struktur ruang agar menyesuaikan legenda acuan; simbol garis dipertahankan. Commit changes; tidak perlu unpublish.
