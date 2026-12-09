@@ -1,5 +1,5 @@
 'use strict';
-// RDTR Sangia–Gu v1.3. All map operations use Leaflet 1.9.4.
+// RDTR Sangia–Gu v1.4. All map operations use Leaflet 1.9.4.
 (() => {
 const $=id=>document.getElementById(id);
 const D=window.RDTR_DATA, S=window.SIMBOLOGI;
@@ -104,5 +104,6 @@ const dm=$('detailMode');dm.textContent=window.RDTR_MOBILE?'Mode HP: geometri ta
 $('gps').onclick=()=>{if(!navigator.geolocation){alert('GPS tidak tersedia.');return;}navigator.geolocation.getCurrentPosition(p=>{const latlng=[p.coords.latitude,p.coords.longitude];clearSelection();if(gps)map.removeLayer(gps);gps=L.circleMarker(latlng,{radius:8,color:'white',weight:3,fillColor:'#0873d7',fillOpacity:1}).addTo(map).bindPopup('Lokasi saya');map.setView(latlng,16);},()=>alert('Lokasi tidak dapat diperoleh. Izinkan akses lokasi dan gunakan HTTPS/localhost.'),{enableHighAccuracy:true,timeout:10000});};
 if(window.ResizeObserver)new ResizeObserver(resizeMap).observe($('map'));window.addEventListener('resize',resizeMap);window.addEventListener('orientationchange',()=>setTimeout(resizeMap,250));
 fit();updateLabels();setBase(document.querySelector('[name=base]:checked').value);
+if(window.initRDTRStructure)window.initRDTRStructure(map,L,clearSelection);
 window.rdtrQA={map,layers,zones,zoneLayers,fit,version:L.version};$('loadStatus').hidden=true;
 })();

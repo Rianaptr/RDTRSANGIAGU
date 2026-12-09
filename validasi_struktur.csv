@@ -1,0 +1,16 @@
+﻿Shapefile,Jumlah fitur,Geometri sumber,CRS,Transformasi,Geometri invalid
+RENCANA_PUSAT_PELAYANAN.shp,9,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_INFRASTRUKTUR_TRANSPORTASI_PT.shp,8,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_TRANSPORTASI_LN.shp,228,3D LineString,SRGI2013 (3D),unavailable until proj_trans is called,0
+RENCANA_INFRASRTUKTUR_ENERGI_PT.shp,19,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_ENERGI_LN.shp,60,LineString,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_INFRASTRUKTUR_TELEKOMUNIKASI_PT.shp,8,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_TELEKOMUNIKASI_LN.shp,9,LineString,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_INFRASTRUKTUR_AIR_MINUM_PT.shp,11,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_AIR_MINUM_LN.shp,47,LineString,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_INFRASTRUKTUR_AIR_LIMBAH_PT.shp,8,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_AIR_LIMBAH_LN.shp,8,LineString,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_PERSAMPAHAN.shp,2,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_DRAINASE_LN.shp,231,3D LineString,SRGI2013 (3D),unavailable until proj_trans is called,0
+RENCANA_INFRASRTUKTUR_PRASARANA_LAIN.shp,9,Point,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0
+RENCANA_JARINGAN_PRASARANA_LAIN.shp,20,LineString,"('EPSG', '4326')",axis order change (2D) + Null geographic offset from WGS 84 to WGS 84 + axis order change (2D),0

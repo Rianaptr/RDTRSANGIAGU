@@ -1,0 +1,7 @@
+WEBGIS RDTR WP SANGIA-GU v1.4 — Struktur ruang
+
+Ekstrak ZIP. Unggah ISI folder ke root repository GitHub (jangan unggah ZIP). Pertahankan folder data/struktur/. Commit ke main, cek Actions, buka kembali situs. Tidak perlu Unpublish.
+
+Data: 15 shapefile, 677 fitur, 9 kelompok, 37 jenis; termasuk 9 pusat pelayanan. Semua layer struktur awal nonaktif dan dimuat saat dipilih.
+
+Update ini ditujukan untuk v1.3. Untuk versi lebih lama gunakan paket lengkap. Warna dan ikon struktur bersifat sementara, belum verifikasi terhadap .style. Data pola ruang tidak diubah. ITBX, Google Forms belum tersedia. Leaflet CDN membutuhkan internet.
