@@ -1,0 +1,12 @@
+/* v1.3: load Leaflet with an alternate CDN, then the appropriate spatial dataset. */
+(function(){
+ var status=document.getElementById('loadStatus'), detail=document.getElementById('loadDetail');
+ var mode=new URLSearchParams(location.search).get('detail');
+ var small=matchMedia('(max-width:700px)').matches;document.getElementById('panel').classList.toggle('hidden-panel',small);document.getElementById('togglePanel').setAttribute('aria-expanded',String(!small));
+ window.RDTR_MOBILE=mode==='mobile'||(mode!=='full'&&(matchMedia('(max-width:900px)').matches||matchMedia('(pointer:coarse)').matches));
+ function load(url,type,integrity){return new Promise(function(resolve,reject){var el=document.createElement(type==='css'?'link':'script'), timer;var finish=function(ok){clearTimeout(timer);el.onload=el.onerror=null;if(!ok){el.remove();reject(new Error(url));}else resolve();};if(type==='css'){el.rel='stylesheet';el.href=url;}else{el.src=url;el.async=false;}if(integrity){el.integrity=integrity;el.crossOrigin='anonymous';}el.onload=function(){finish(true);};el.onerror=function(){finish(false);};timer=setTimeout(function(){finish(false);},20000);document.head.appendChild(el);});}
+ var sources=['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/','https://unpkg.com/leaflet@1.9.4/dist/'];
+ function leaflet(i){if(i>=sources.length)return Promise.reject(new Error('Leaflet CDN'));return Promise.all([load(sources[i]+'leaflet.css','css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='),load(sources[i]+'leaflet.js','js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')]).then(function(){if(!window.L)throw new Error('Leaflet');}).catch(function(){return leaflet(i+1);});}
+ function fail(){status.querySelector('strong').textContent='Peta belum dapat dimuat';detail.textContent='Periksa internet, buka melalui Chrome/Safari, atau pastikan seluruh file pembaruan sudah diunggah.';var b=document.createElement('button');b.textContent='Coba lagi';b.onclick=function(){location.reload();};status.appendChild(b);}
+ leaflet(0).then(function(){detail.textContent=window.RDTR_MOBILE?'Memuat data peta ringan untuk HP…':'Memuat data peta detail asli…';var files=window.RDTR_MOBILE?['data/mobile.js?v=1.2']:['data/wp.js','data/swp.js','data/blok.js','data/polaruang.js'];return files.concat(['data/simbologi.js','app.js?v=1.3']).reduce(function(p,f){return p.then(function(){return load(f,'js');});},Promise.resolve());}).then(function(){if(!window.rdtrQA)throw new Error('Initialization');}).catch(fail);
+})();

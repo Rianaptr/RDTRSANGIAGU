@@ -1,13 +1,13 @@
 'use strict';
-// RDTR Sangia–Gu v1.1. All map operations use Leaflet 1.9.4.
+// RDTR Sangia–Gu v1.3. All map operations use Leaflet 1.9.4.
 (() => {
 const $=id=>document.getElementById(id);
 const D=window.RDTR_DATA, S=window.SIMBOLOGI;
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>v==null||v===''?'—':Number(v).toLocaleString('id-ID',{maximumFractionDigits:4});
 const notice=$('mapNotice');
 if(!window.L||!D||!S){notice.textContent='Leaflet atau data RDTR gagal dimuat. Periksa koneksi internet dan kelengkapan file, lalu muat ulang halaman.';notice.hidden=false;return;}
-const map=L.map('map',{zoomControl:false, minZoom:8,maxZoom:20, attributionControl:true});
+const map=L.map('map',{zoomControl:false, minZoom:8,maxZoom:20, attributionControl:true, tapHold:true, touchZoom:true});
 map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
 map.attributionControl.addAttribution('Data RDTR WP Sangia–Gu');
 L.control.scale({position:'bottomleft',imperial:false,maxWidth:100}).addTo(map);
@@ -34,18 +34,33 @@ function setBase(key){
   currentBase.on('tileload',()=>{if(token===baseToken){loaded++;notice.hidden=true;}});
   currentBase.addTo(map);
 }
-const styleZone=f=>({color:'#46545c',opacity:.45,weight:.65,fillColor:S[f.properties.KODSZN]?.color||'#bbb',fillOpacity:opacity});
+const styleZone=f=>({color:'#46545c',opacity:.45,weight:.65,fillColor:(S[f.properties.KODSZN]||{}).color||'#bbb',fillOpacity:opacity});
+// Group applicable special provisions under one label; never display empty categories.
+function specialProvisions(p){
+ const values=[];
+ for(const key of ['KSMPDN_1','KRB','TEB','CAGBUD']){
+  for(const part of String(p[key]??'').split(',')){
+   const value=part.trim();
+   if(!value||/^(tidak\s+ada|nihil|null|none|n\/a|[-–—]+)$/i.test(value))continue;
+   if(!values.some(v=>v.toLowerCase()===value.toLowerCase()))values.push(value);
+  }
+ }
+ return values;
+}
 function popupHTML(p,latlng){
- const info=[['Zona',p.NAMZON],['Jenis',p.JNSPR],['SWP',p.SWP],['Blok',p.BLOK],['Luas',fmt(p.LUAS)+' ha'],['Koordinat',`${latlng.lat.toFixed(6)}, ${latlng.lng.toFixed(6)}`],['Sempadan',p.KSMPDN_1],['Rawan bencana',p.KRB],['TEB',p.TEB],['Cagar budaya',p.CAGBUD],['Keterangan',p.REMARK]];
+ const info=[['Jenis',p.JNSPR],['Zona',p.NAMZON],['SWP',p.SWP],['Blok',p.BLOK],['Luas',fmt(p.LUAS)+' ha'],['Koordinat',`${latlng.lat.toFixed(6)}, ${latlng.lng.toFixed(6)}`]];
  const rows=info.filter(a=>a[1]!=null&&a[1]!=='').map(a=>`<dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd>`).join('');
- return `<span class="chip" style="background:${S[p.KODSZN]?.color||'#eee'}">${esc(p.KODSZN)}</span><h2>${esc(p.NAMSZN)}</h2><dl class="details">${rows}</dl><div class="note">Peraturan zonasi dan formulir masukan belum tersedia pada versi ini.</div>`;
+ const provisions=specialProvisions(p);
+ const special=provisions.length>1?`<ul class="special-values">${provisions.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:esc(provisions[0]||'Tidak Ada');
+ const remark=p.REMARK!=null&&String(p.REMARK).trim()?`<dt>Keterangan</dt><dd>${esc(p.REMARK)}</dd>`:'';
+ return `<span class="chip" style="background:${(S[p.KODSZN]||{}).color||'#eee'}">${esc(p.KODSZN)}</span><h2>${esc(p.NAMSZN)}</h2><dl class="details">${rows}<dt>Ketentuan Khusus</dt><dd>${special}</dd>${remark}</dl><div class="note">Peraturan zonasi dan formulir masukan belum tersedia pada versi ini.</div>`;
 }
 const highlight=L.geoJSON(null,{pane:'rdtrHighlight',renderer:renderers.rdtrHighlight,interactive:false,style:{color:'#203345',weight:2.5,fill:false}}).addTo(map);
 function clearSelection(){selected=null;highlight.clearLayers();map.closePopup();}
 map.on('popupclose',()=>{selected=null;highlight.clearLayers();});
 const zones=L.geoJSON(D.polaruang,{pane:'rdtrZone',renderer:renderers.rdtrZone,style:styleZone,onEachFeature(f,layer){
  layer.on('click',e=>{map.closePopup();highlight.clearLayers();highlight.addData(f);selected=layer;
- L.popup({className:'rdtr-popup',minWidth:215,maxWidth:315,maxHeight:Math.max(120,Math.min(390,Math.floor(map.getSize().y*.65))),autoPanPadding:[18,18]})
+ L.popup({className:'rdtr-popup',minWidth:Math.min(215,Math.max(130,map.getSize().x-90)),maxWidth:Math.max(130,Math.min(315,map.getSize().x-80)),maxHeight:Math.max(75,Math.min(390,Math.floor(map.getSize().y*.48))),autoPanPadding:[18,18]})
  .setLatLng(e.latlng).setContent(popupHTML(f.properties,e.latlng)).openOn(map);});
 }});
 const zoneLayers=zones.getLayers();
@@ -77,11 +92,17 @@ for(const group of ['Zona Lindung','Zona Budi Daya']){
  }
 }
 $('showAll').onclick=()=>{active=new Set(Object.keys(S));legend.querySelectorAll('input').forEach(x=>x.checked=true);filterZones();};
-$('togglePanel').onclick=()=>{$('panel').classList.toggle('hidden-panel');map.invalidateSize({pan:false});};
-if(innerWidth<=700)$('panel').classList.add('hidden-panel');
-$('guide').onclick=()=>$('guideDialog').showModal();$('closeGuide').onclick=()=>$('guideDialog').close();
+const media=window.matchMedia('(max-width:700px)');
+function resizeMap(){requestAnimationFrame(()=>map.invalidateSize({pan:false}));}
+function setPanel(show){$('panel').classList.toggle('hidden-panel',!show);$('togglePanel').setAttribute('aria-expanded',String(show));resizeMap();}
+$('togglePanel').onclick=()=>setPanel($('panel').classList.contains('hidden-panel'));
+$('closePanel').onclick=()=>setPanel(false);
+setPanel(!media.matches);
+const screenChange=()=>setPanel(!media.matches);if(media.addEventListener)media.addEventListener('change',screenChange);else if(media.addListener)media.addListener(screenChange);
+const dialog=$('guideDialog');$('guide').onclick=()=>{if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');};$('closeGuide').onclick=()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open');};
+const dm=$('detailMode');dm.textContent=window.RDTR_MOBILE?'Mode HP: geometri tampilan disederhanakan 0,5 m; luas/atribut asli.':'Mode detail asli.';const a=document.createElement('a');a.href=window.RDTR_MOBILE?'?detail=full':'?detail=mobile';a.textContent=window.RDTR_MOBILE?'Buka detail asli (lebih berat)':'Gunakan mode ringan';dm.append(document.createElement('br'),a);
 $('gps').onclick=()=>{if(!navigator.geolocation){alert('GPS tidak tersedia.');return;}navigator.geolocation.getCurrentPosition(p=>{const latlng=[p.coords.latitude,p.coords.longitude];clearSelection();if(gps)map.removeLayer(gps);gps=L.circleMarker(latlng,{radius:8,color:'white',weight:3,fillColor:'#0873d7',fillOpacity:1}).addTo(map).bindPopup('Lokasi saya');map.setView(latlng,16);},()=>alert('Lokasi tidak dapat diperoleh. Izinkan akses lokasi dan gunakan HTTPS/localhost.'),{enableHighAccuracy:true,timeout:10000});};
-new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('map'));
+if(window.ResizeObserver)new ResizeObserver(resizeMap).observe($('map'));window.addEventListener('resize',resizeMap);window.addEventListener('orientationchange',()=>setTimeout(resizeMap,250));
 fit();updateLabels();setBase(document.querySelector('[name=base]:checked').value);
-window.rdtrQA={map,layers,zones,zoneLayers,fit,version:L.version};
+window.rdtrQA={map,layers,zones,zoneLayers,fit,version:L.version};$('loadStatus').hidden=true;
 })();
