@@ -1,7 +1,6 @@
-WEBGIS RDTR WP SANGIA–GU v1.5.0 — ITBX
-Basis: v1.4.3 (bukan v1.4.4). Tidak ada layer batas administrasi terpisah.
-Ekstrak ZIP update, unggah isi ke root repository; data/itbx.js masuk folder data. Commit changes, tidak perlu unpublish.
-Klik poligon pola ruang > Lihat Ketentuan Zonasi. Cari nama kegiatan atau KBLI, filter kelompok dan status, buka rincian.
-Sumber: 01 MATRIKS ITBX SANGIA-GU_071226.xlsx; hanya sheet ITBX Sangia-Gu dan Keterangan. 1559 kegiatan, 25 subzona, 38975 entri. Kode T1,T2 bersamaan pada 18 entri TR dipertahankan dan ditandai untuk konfirmasi.
-Ketentuan intensitas, tata bangunan, prasarana minimal, ketentuan pelaksanaan dan Google Forms belum diintegrasikan. Informasi DRAFT.
-Jika situs pernah memakai v1.4.4, paket ini mengembalikan kode ke basis v1.4.3; hapus admin.js, data/admin.js dan data/admin-mobile.js dari repository jika tidak diperlukan (tidak dirujuk program).
+WEBGIS RDTR WP SANGIA-GU v1.5.1
+Basis: v1.5 (v1.4.3 tanpa batas administrasi terpisah).
+Ekstrak ZIP pembaruan dan unggah isi folder ke root repository GitHub, pertahankan folder data/. Commit changes. Tidak perlu unpublish.
+Popup: intensitas per subzona dan fungsi jalan. Menu peraturan zonasi: ITBX, intensitas, tata bangunan (tanpa Tampilan Bangunan), prasarana dan sarana minimal, jenis ketentuan khusus sesuai atribut. Lampiran rincian ketentuan khusus belum diterima.
+Nilai intensitas dan tata bangunan adalah ketentuan umum; tidak menetapkan fungsi jalan persil secara otomatis. Ketentuan khusus yang lebih ketat harus diperiksa.
+Pengujian: browser terisolasi 1366x768, 390x844, 320x640; integrasi Leaflet online belum diuji.

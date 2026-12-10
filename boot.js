@@ -1,4 +1,4 @@
-/* v1.5.0: load Leaflet with an alternate CDN, then the appropriate spatial dataset. */
+/* v1.5.1: load Leaflet with an alternate CDN, then the appropriate spatial dataset. */
 (function(){
  var status=document.getElementById('loadStatus'), detail=document.getElementById('loadDetail');
  var mode=new URLSearchParams(location.search).get('detail');
@@ -8,5 +8,5 @@
  var sources=['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/','https://unpkg.com/leaflet@1.9.4/dist/'];
  function leaflet(i){if(i>=sources.length)return Promise.reject(new Error('Leaflet CDN'));return Promise.all([load(sources[i]+'leaflet.css','css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='),load(sources[i]+'leaflet.js','js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')]).then(function(){if(!window.L)throw new Error('Leaflet');}).catch(function(){return leaflet(i+1);});}
  function fail(){status.querySelector('strong').textContent='Peta belum dapat dimuat';detail.textContent='Periksa internet, buka melalui Chrome/Safari, atau pastikan seluruh file pembaruan sudah diunggah.';var b=document.createElement('button');b.textContent='Coba lagi';b.onclick=function(){location.reload();};status.appendChild(b);}
- leaflet(0).then(function(){detail.textContent=window.RDTR_MOBILE?'Memuat data peta ringan untuk HP…':'Memuat data peta detail asli…';var files=window.RDTR_MOBILE?['data/mobile.js?v=1.4.3']:['data/wp.js','data/swp.js','data/blok.js','data/polaruang.js?v=1.4.3'];return files.concat(['data/simbologi.js?v=1.4.3','struktur-config.js?v=1.4.2','struktur.js?v=1.4.2','itbx.js?v=1.5.0','app.js?v=1.5.0']).reduce(function(p,f){return p.then(function(){return load(f,'js');});},Promise.resolve());}).then(function(){if(!window.rdtrQA)throw new Error('Initialization');}).catch(fail);
+ leaflet(0).then(function(){detail.textContent=window.RDTR_MOBILE?'Memuat data peta ringan untuk HP…':'Memuat data peta detail asli…';var files=window.RDTR_MOBILE?['data/mobile.js?v=1.4.3']:['data/wp.js','data/swp.js','data/blok.js','data/polaruang.js?v=1.4.3'];return files.concat(['data/simbologi.js?v=1.4.3','struktur-config.js?v=1.4.2','struktur.js?v=1.4.2','data/ketentuan.js?v=1.5.1','ketentuan.js?v=1.5.1','itbx.js?v=1.5.1','app.js?v=1.5.1']).reduce(function(p,f){return p.then(function(){return load(f,'js');});},Promise.resolve());}).then(function(){if(!window.rdtrQA)throw new Error('Initialization');}).catch(fail);
 })();
