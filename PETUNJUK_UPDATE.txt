@@ -1,6 +1,8 @@
-WEBGIS RDTR WP SANGIA-GU v1.5.1
-Basis: v1.5 (v1.4.3 tanpa batas administrasi terpisah).
-Ekstrak ZIP pembaruan dan unggah isi folder ke root repository GitHub, pertahankan folder data/. Commit changes. Tidak perlu unpublish.
-Popup: intensitas per subzona dan fungsi jalan. Menu peraturan zonasi: ITBX, intensitas, tata bangunan (tanpa Tampilan Bangunan), prasarana dan sarana minimal, jenis ketentuan khusus sesuai atribut. Lampiran rincian ketentuan khusus belum diterima.
-Nilai intensitas dan tata bangunan adalah ketentuan umum; tidak menetapkan fungsi jalan persil secara otomatis. Ketentuan khusus yang lebih ketat harus diperiksa.
-Pengujian: browser terisolasi 1366x768, 390x844, 320x640; integrasi Leaflet online belum diuji.
+WEBGIS RDTR WP SANGIA-GU v1.6 - KONSULTASI PUBLIK
+Basis: v1.5.2 (tanpa batas administrasi terpisah).
+Ekstrak ZIP update dan unggah 5 file ke root repository GitHub, replace file lama, Commit changes. Tidak perlu unpublish.
+File: index.html, app.js, boot.js, style.css, PETUNJUK_UPDATE.txt.
+Klik poligon pola ruang > Beri Masukan di Lokasi Ini. Form dibuka di tab baru; 11 field lokasi diisi dari titik klik dan atribut poligon. Nama, Instansi, Kontak dan Masukan diisi responden. Tidak ada pengiriman otomatis.
+Koordinat WGS 84: latitude dan longitude terpisah, 6 angka desimal. Ketentuan Khusus mengikuti nilai pada popup; beberapa nilai dipisahkan titik koma. Nilai kosong ditandai Tidak tersedia.
+Pastikan Google Forms telah dipublikasikan, menerima jawaban, dan dapat diakses publik tanpa login jika kebijakan akun memungkinkan. Uji dengan mode incognito pada desktop dan HP. Data pre-filled dapat diedit oleh responden; verifikasi lokasi sebelum analisis. Jangan publikasikan spreadsheet jawaban atau ringkasan respons. Tidak ada tautan editor atau spreadsheet dalam WebGIS.
+Data spasial, ITBX, intensitas (hanya menu zonasi), tata bangunan, sapras, simbologi dan logo tidak diubah. Ketentuan Khusus pada popup dipertahankan; rincian regulasi tidak diintegrasikan.

@@ -1,5 +1,5 @@
 'use strict';
-// RDTR Sangia–Gu v1.5.1. All map operations use Leaflet 1.9.4.
+// RDTR Sangia–Gu v1.6. All map operations use Leaflet 1.9.4.
 (() => {
 const $=id=>document.getElementById(id);
 const D=window.RDTR_DATA, S=window.SIMBOLOGI;
@@ -47,13 +47,31 @@ function specialProvisions(p){
  }
  return values;
 }
+// Public consultation: build a pre-filled responder URL from the clicked location.
+// No response is submitted, and no personal information is collected by this site.
+function feedbackURL(p,latlng,provisions){
+ const url=new URL('https://docs.google.com/forms/d/e/1FAIpQLSeqy41nWGSwEUp2ILJ2_r8tvwSfBEucOSRrsvXmSOBf4Dxq5w/viewform');
+ url.searchParams.set('usp','pp_url');
+ const fields={
+  '805672950':latlng.lat.toFixed(6),'457318491':latlng.lng.toFixed(6),
+  '567859327':p.KECAMATAN,'1672234365':p.DESKEL,'769668087':p.SWP,
+  '1068560257':p.BLOK,'1897984075':p.JNSPR,'812376463':p.NAMZON,
+  '479357511':p.NAMSZN,'2127875567':p.KODSZN,
+  '876893216':provisions.join('; ')||'Tidak Ada'
+ };
+ for(const [id,value] of Object.entries(fields)){
+  const text=String(value??'').trim();
+  url.searchParams.set('entry.'+id,text||'Tidak tersedia');
+ }
+ return url.toString();
+}
 function popupHTML(p,latlng){
  const info=[['Jenis',p.JNSPR],['Zona',p.NAMZON],['Kecamatan',p.KECAMATAN],['Desa/Kelurahan',p.DESKEL],['SWP',p.SWP],['Blok',p.BLOK],['Luas',fmt(p.LUAS)+' ha'],['Koordinat',`${latlng.lat.toFixed(6)}, ${latlng.lng.toFixed(6)}`]];
  const rows=info.filter(a=>a[1]!=null&&a[1]!=='').map(a=>`<dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd>`).join('');
  const provisions=specialProvisions(p);
  const special=provisions.length>1?`<ul class="special-values">${provisions.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:esc(provisions[0]||'Tidak Ada');
  const remark=p.REMARK!=null&&String(p.REMARK).trim()?`<dt>Keterangan</dt><dd>${esc(p.REMARK)}</dd>`:'';
- return `<span class="chip" style="background:${(S[p.KODSZN]||{}).color||'#eee'}">${esc(p.KODSZN)}</span><h2>${esc(p.NAMSZN)}</h2>${window.RDTRZoning.intensityPopup(p.KODSZN,provisions)}<dl class="details">${rows}<dt>Ketentuan Khusus</dt><dd>${special}</dd>${remark}</dl><button type="button" class="itbx-open" data-itbx-zone="${esc(p.KODSZN)}" data-special="${esc(JSON.stringify(provisions))}">Lihat Ketentuan Zonasi</button>`;
+ return `<span class="chip" style="background:${(S[p.KODSZN]||{}).color||'#eee'}">${esc(p.KODSZN)}</span><h2>${esc(p.NAMSZN)}</h2><dl class="details">${rows}<dt>Ketentuan Khusus</dt><dd>${special}</dd>${remark}</dl><button type="button" class="itbx-open" data-itbx-zone="${esc(p.KODSZN)}" data-special="${esc(JSON.stringify(provisions))}">Lihat Ketentuan Zonasi</button><a class="feedback-open" href="${esc(feedbackURL(p,latlng,provisions))}" target="_blank" rel="noopener noreferrer">Beri Masukan di Lokasi Ini</a>`;
 }
 const highlight=L.geoJSON(null,{pane:'rdtrHighlight',renderer:renderers.rdtrHighlight,interactive:false,style:{color:'#203345',weight:2.5,fill:false}}).addTo(map);
 function clearSelection(){selected=null;highlight.clearLayers();map.closePopup();}
