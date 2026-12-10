@@ -1,5 +1,5 @@
 'use strict';
-// RDTR Sangia–Gu v1.4.2. All map operations use Leaflet 1.9.4.
+// RDTR Sangia–Gu v1.4.3. All map operations use Leaflet 1.9.4.
 (() => {
 const $=id=>document.getElementById(id);
 const D=window.RDTR_DATA, S=window.SIMBOLOGI;
@@ -48,7 +48,7 @@ function specialProvisions(p){
  return values;
 }
 function popupHTML(p,latlng){
- const info=[['Jenis',p.JNSPR],['Zona',p.NAMZON],['SWP',p.SWP],['Blok',p.BLOK],['Luas',fmt(p.LUAS)+' ha'],['Koordinat',`${latlng.lat.toFixed(6)}, ${latlng.lng.toFixed(6)}`]];
+ const info=[['Jenis',p.JNSPR],['Zona',p.NAMZON],['Kecamatan',p.KECAMATAN],['Desa/Kelurahan',p.DESKEL],['SWP',p.SWP],['Blok',p.BLOK],['Luas',fmt(p.LUAS)+' ha'],['Koordinat',`${latlng.lat.toFixed(6)}, ${latlng.lng.toFixed(6)}`]];
  const rows=info.filter(a=>a[1]!=null&&a[1]!=='').map(a=>`<dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd>`).join('');
  const provisions=specialProvisions(p);
  const special=provisions.length>1?`<ul class="special-values">${provisions.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:esc(provisions[0]||'Tidak Ada');

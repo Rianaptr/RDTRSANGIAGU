@@ -1,2 +1,4 @@
-WEBGIS SANGIA-GU v1.4.2
-Ekstrak paket, upload isi folder ke root repository GitHub. Pembaruan ini mengubah simbol point struktur ruang agar menyesuaikan legenda acuan; simbol garis dipertahankan. Commit changes; tidak perlu unpublish.
+WEBGIS RDTR WP SANGIA–GU v1.4.3
+Pembaruan dari v1.4.2. Ekstrak ZIP dan unggah ISI folder ke root repository, pertahankan folder data. Commit changes; tidak perlu unpublish.
+Data pola ruang 684 poligon, 25 subzona, KECAMATAN dan DESKEL. Koordinat 2D WGS 84 EPSG:4326; transformasi PROJ melalui DGN95, akurasi nominal 1,2 m. Atribut luas asli dipertahankan. Mode HP: simplifikasi 0,5 m di UTM 51S, fallback geometri asli bila perubahan luas >5% atau tidak valid. Simbologi, struktur ruang, batas WP/SWP/blok, dan logo tidak diubah.
+Periksa Actions dan buka ulang situs dengan cache bersih.
