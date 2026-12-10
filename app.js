@@ -1,5 +1,5 @@
 'use strict';
-// RDTR Sangia–Gu v1.4.3. All map operations use Leaflet 1.9.4.
+// RDTR Sangia–Gu v1.5.0. All map operations use Leaflet 1.9.4.
 (() => {
 const $=id=>document.getElementById(id);
 const D=window.RDTR_DATA, S=window.SIMBOLOGI;
@@ -53,7 +53,7 @@ function popupHTML(p,latlng){
  const provisions=specialProvisions(p);
  const special=provisions.length>1?`<ul class="special-values">${provisions.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:esc(provisions[0]||'Tidak Ada');
  const remark=p.REMARK!=null&&String(p.REMARK).trim()?`<dt>Keterangan</dt><dd>${esc(p.REMARK)}</dd>`:'';
- return `<span class="chip" style="background:${(S[p.KODSZN]||{}).color||'#eee'}">${esc(p.KODSZN)}</span><h2>${esc(p.NAMSZN)}</h2><dl class="details">${rows}<dt>Ketentuan Khusus</dt><dd>${special}</dd>${remark}</dl><div class="note">Peraturan zonasi dan formulir masukan belum tersedia pada versi ini.</div>`;
+ return `<span class="chip" style="background:${(S[p.KODSZN]||{}).color||'#eee'}">${esc(p.KODSZN)}</span><h2>${esc(p.NAMSZN)}</h2><dl class="details">${rows}<dt>Ketentuan Khusus</dt><dd>${special}</dd>${remark}</dl><button type="button" class="itbx-open" data-itbx-zone="${esc(p.KODSZN)}">Lihat Ketentuan Zonasi</button>`;
 }
 const highlight=L.geoJSON(null,{pane:'rdtrHighlight',renderer:renderers.rdtrHighlight,interactive:false,style:{color:'#203345',weight:2.5,fill:false}}).addTo(map);
 function clearSelection(){selected=null;highlight.clearLayers();map.closePopup();}

@@ -1,4 +1,7 @@
-WEBGIS RDTR WP SANGIA–GU v1.4.3
-Pembaruan dari v1.4.2. Ekstrak ZIP dan unggah ISI folder ke root repository, pertahankan folder data. Commit changes; tidak perlu unpublish.
-Data pola ruang 684 poligon, 25 subzona, KECAMATAN dan DESKEL. Koordinat 2D WGS 84 EPSG:4326; transformasi PROJ melalui DGN95, akurasi nominal 1,2 m. Atribut luas asli dipertahankan. Mode HP: simplifikasi 0,5 m di UTM 51S, fallback geometri asli bila perubahan luas >5% atau tidak valid. Simbologi, struktur ruang, batas WP/SWP/blok, dan logo tidak diubah.
-Periksa Actions dan buka ulang situs dengan cache bersih.
+WEBGIS RDTR WP SANGIA–GU v1.5.0 — ITBX
+Basis: v1.4.3 (bukan v1.4.4). Tidak ada layer batas administrasi terpisah.
+Ekstrak ZIP update, unggah isi ke root repository; data/itbx.js masuk folder data. Commit changes, tidak perlu unpublish.
+Klik poligon pola ruang > Lihat Ketentuan Zonasi. Cari nama kegiatan atau KBLI, filter kelompok dan status, buka rincian.
+Sumber: 01 MATRIKS ITBX SANGIA-GU_071226.xlsx; hanya sheet ITBX Sangia-Gu dan Keterangan. 1559 kegiatan, 25 subzona, 38975 entri. Kode T1,T2 bersamaan pada 18 entri TR dipertahankan dan ditandai untuk konfirmasi.
+Ketentuan intensitas, tata bangunan, prasarana minimal, ketentuan pelaksanaan dan Google Forms belum diintegrasikan. Informasi DRAFT.
+Jika situs pernah memakai v1.4.4, paket ini mengembalikan kode ke basis v1.4.3; hapus admin.js, data/admin.js dan data/admin-mobile.js dari repository jika tidak diperlukan (tidak dirujuk program).
